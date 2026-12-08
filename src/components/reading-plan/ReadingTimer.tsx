@@ -314,7 +314,7 @@ export default function ReadingTimer({ userId, date, todayMinutes, goalMinutes }
     return (
       <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 p-4 sm:items-center">
         <div className="w-full max-w-sm rounded-3xl bg-white p-6 shadow-2xl">
-          <h2 className="mb-1 text-lg font-bold text-gray-900">Прогресті жаңарту</h2>
+          <h2 className="mb-1 text-lg text-gray-900">Прогресті жаңарту</h2>
           <p className="mb-5 text-sm text-gray-500">Қай кітапты оқыдыңыз және қай бетке жеттіңіз?</p>
 
           {/* Book selector */}

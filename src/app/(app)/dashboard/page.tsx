@@ -158,23 +158,22 @@ export default async function DashboardPage() {
       // Билет тәрізді: сол жақта жыртылатын түбіртек, оң жақта шақыру
       <Link
         href={`/clubs/${plan.clubs?.id}`}
-        className="flex overflow-hidden rounded-2xl border border-primary-100 bg-white shadow-sm transition hover:border-primary-300 hover:shadow-md"
+        className="flex overflow-hidden rounded-2xl border border-cream-line bg-white shadow-sm transition hover:border-primary-200 hover:shadow-md"
       >
         {/* Түбіртек — күні */}
         <div
-          className={`flex w-[76px] shrink-0 flex-col items-center justify-center px-2 py-5 text-white ${
-            isClose ? "bg-primary-700" : "bg-primary-600"
-          }`}
+          className="flex w-[76px] shrink-0 flex-col items-center justify-center bg-gradient-to-br from-primary-700 to-primary-900 px-2 py-5 text-white"
         >
-          <span className="text-3xl font-extrabold leading-none">{day}</span>
-          <span className="mt-1 text-xs font-semibold uppercase tracking-wider">
+          {/* Жақын талқының күні алтынмен ерекшеленеді */}
+          <span className={`font-serif text-[32px] leading-none ${isClose ? "text-gold-400" : "text-white"}`}>{day}</span>
+          <span className="mt-1 text-xs font-extrabold uppercase tracking-wider">
             {month}
           </span>
-          <span className="mt-0.5 text-[10px] text-primary-100">{weekday}</span>
+          <span className="mt-0.5 text-[10px] text-white/65">{weekday}</span>
         </div>
 
         {/* Шақыру */}
-        <div className="min-w-0 flex-1 border-l-2 border-dashed border-primary-100 p-4">
+        <div className="min-w-0 flex-1 border-l-2 border-dashed border-gold-100 p-4">
           <div className="flex items-start justify-between gap-2">
             <div className="flex min-w-0 flex-1 items-center gap-2">
               {plan.clubs?.emblem_url ? (
@@ -195,15 +194,15 @@ export default async function DashboardPage() {
               </p>
             </div>
             <span
-              className={`shrink-0 pt-0.5 text-xs font-semibold ${
-                isClose ? "text-yellow-600" : "text-gray-400"
+              className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                isClose ? "bg-gold-50 text-gold-700" : "bg-cream-dark text-gray-500"
               }`}
             >
               {diffDays === 0 ? "Бүгін!" : diffDays === 1 ? "Ертең" : `${diffDays} күн`}
             </span>
           </div>
 
-          <p className="mt-2.5 text-lg font-bold leading-tight text-gray-900">
+          <p className="mt-2.5 font-serif text-xl leading-tight text-primary-900">
             {plan.books?.title ?? "Кітап белгіленбеген"}
           </p>
 
@@ -222,7 +221,7 @@ export default async function DashboardPage() {
       {/* Greeting */}
       <div className="mb-6 flex items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-primary-900">
+          <h1 className="text-2xl text-primary-900">
             Сәлем, {profile.name || "Оқырман"} 👋
           </h1>
           <p className="mt-1 text-sm text-gray-500">

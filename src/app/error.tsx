@@ -21,7 +21,7 @@ export default function GlobalError({
       <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50">
         <AlertTriangle size={28} className="text-red-500" />
       </div>
-      <h1 className="text-xl font-bold text-gray-900">Қате орын алды</h1>
+      <h1 className="text-xl text-gray-900">Қате орын алды</h1>
       <p className="text-sm text-gray-500">Бірдеңе дұрыс болмады. Қайталап көріңіз.</p>
       <button onClick={reset} className="btn-primary mt-2">
         Қайталау

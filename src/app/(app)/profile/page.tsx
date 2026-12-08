@@ -24,7 +24,7 @@ export default async function ProfilePage() {
   return (
     <div className="page-container max-w-md">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Профиль</h1>
+        <h1 className="text-2xl text-gray-900">Профиль</h1>
         <p className="mt-1 text-sm text-gray-500">Жеке ақпаратыңыз бен нәтижеңіз</p>
       </div>
 

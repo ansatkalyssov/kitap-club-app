@@ -149,7 +149,7 @@ export default async function PlanDiscussionPage({
                   {formatMonthKz(plan.month, plan.year)}
                   {isPast && " · архив"}
                 </p>
-                <h1 className="mt-0.5 text-lg font-bold text-gray-900">
+                <h1 className="mt-0.5 text-lg text-gray-900">
                   {book?.title ?? "Кітап белгіленбеген"}
                 </h1>
                 {book?.author && <p className="text-sm text-gray-500">{book.author}</p>}

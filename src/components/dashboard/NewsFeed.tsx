@@ -17,7 +17,7 @@ export function NewsList({ items }: { items: FeedItem[] }) {
         <Link
           key={item.id}
           href={item.href}
-          className="flex gap-3 border-b border-gray-100 py-3 transition last:border-b-0 hover:bg-gray-50/70"
+          className="flex gap-3 border-b border-cream-line py-3 transition last:border-b-0 hover:bg-cream/70"
         >
           <span className="mt-0.5 shrink-0 text-base leading-none">{item.icon}</span>
           <div className="min-w-0 flex-1">
@@ -49,8 +49,8 @@ export default function NewsFeed({
 
   return (
     <section className="card mt-6">
-      <div className="mb-4 flex items-baseline gap-3 border-b-2 border-primary-900 pb-2">
-        <h2 className="text-lg font-extrabold tracking-tight text-primary-900">
+      <div className="mb-2 flex items-baseline gap-3 border-b-2 border-gold-400 pb-2">
+        <h2 className="text-xl text-primary-900">
           Жаңалықтар легі
         </h2>
       </div>
@@ -60,7 +60,7 @@ export default function NewsFeed({
       {showAll && (
         <Link
           href="/news"
-          className="mt-4 flex items-center justify-center gap-1.5 border-t border-gray-100 pt-3 text-sm font-medium text-primary-600 hover:text-primary-700"
+          className="mt-3 flex items-center justify-center gap-1.5 border-t border-cream-line pt-3 text-sm font-bold text-primary-700 hover:text-primary-900"
         >
           Барлық жаңалықтар <ArrowRight size={14} />
         </Link>

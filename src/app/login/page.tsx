@@ -5,6 +5,7 @@ import { useSearchParams, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Mail, Lock, Eye, EyeOff, RefreshCw } from "lucide-react";
 import Image from "next/image";
+import BrandSpiral from "@/components/ui/BrandSpiral";
 import Link from "next/link";
 import toast from "react-hot-toast";
 
@@ -213,16 +214,25 @@ function LoginForm() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-primary-50 to-white px-4">
-      <div className="w-full max-w-sm">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-cream px-4">
+      {/* Бұрыштағы әрең көрінетін иірім — каруселдегідей безендіру */}
+      <BrandSpiral
+        className="pointer-events-none absolute -bottom-24 -right-28 h-[420px] w-[420px] rotate-[60deg] text-primary-700/[0.07] blur-[3px]"
+        strokeWidth={9}
+      />
+      <div className="relative w-full max-w-sm">
         {/* Logo */}
-        <div className="mb-8 text-center">
-          <div className="mb-3 flex justify-center">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl overflow-hidden shadow-lg shadow-primary-200">
-              <Image src="/icon-192.png" alt="Oqyrman" width={56} height={56} className="rounded-xl" />
-            </div>
+        <div className="mb-7 text-center">
+          <div className="mb-4 flex justify-center">
+            <Image
+              src="/icon-192.png"
+              alt="Oqyrman"
+              width={64}
+              height={64}
+              className="h-16 w-16 rounded-[18px] shadow-lg shadow-primary-900/25"
+            />
           </div>
-          <h1 className="text-2xl font-bold text-primary-900">Oqyrman</h1>
+          <h1 className="text-4xl text-primary-900">Oqyrman</h1>
           <p className="mt-1 text-sm text-gray-500">
             {step === "name" ? "Атыңызды енгізіңіз" : step === "verify-email" ? "Дайын болды!" : mode === "login" ? "Қош келдіңіз" : "Жаңа аккаунт"}
           </p>
@@ -233,7 +243,7 @@ function LoginForm() {
           {step === "auth" && (
             <div className="space-y-4">
               {/* Mode toggle */}
-              <div className="flex rounded-xl bg-gray-100 p-1">
+              <div className="flex rounded-xl bg-cream-dark p-1">
                 {(["login", "register"] as Mode[]).map((m) => (
                   <button
                     key={m}
@@ -363,7 +373,7 @@ function LoginForm() {
                 </div>
               </div>
               <div>
-                <h2 className="text-lg font-bold text-gray-900">Поштаңызды тексеріңіз</h2>
+                <h2 className="text-lg text-gray-900">Поштаңызды тексеріңіз</h2>
                 <p className="mt-1 text-sm text-gray-500">
                   Растау хаты жіберілді:
                 </p>

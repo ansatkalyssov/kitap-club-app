@@ -82,7 +82,7 @@ export default async function TrackerDetailPage({
                 </div>
               )}
               <div>
-                <h1 className="text-lg font-bold text-gray-900">{tracker.book_title}</h1>
+                <h1 className="text-lg text-gray-900">{tracker.book_title}</h1>
                 {tracker.book_author && (
                   <p className="text-sm text-gray-500">{tracker.book_author}</p>
                 )}

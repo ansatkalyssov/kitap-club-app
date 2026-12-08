@@ -42,11 +42,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           toastOptions={{
             style: {
               borderRadius: "12px",
-              background: "#14532d",
+              background: "#0c3b22",
               color: "#fff",
               fontSize: "14px",
             },
-            success: { style: { background: "#16a34a" } },
+            success: { style: { background: "#1f6e45" } },
             error: { style: { background: "#dc2626" } },
           }}
         />

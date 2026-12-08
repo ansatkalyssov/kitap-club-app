@@ -73,7 +73,7 @@ export default async function ReaderPage({
         </div>
 
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-xl font-bold text-gray-900">
+          <h1 className="truncate text-xl text-gray-900">
             {profile.name ?? "Оқырман"}
           </h1>
           <p className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
@@ -111,7 +111,7 @@ export default async function ReaderPage({
 
       {/* Оқып жатыр */}
       <section className="mb-6">
-        <h2 className="mb-3 text-sm font-semibold text-gray-500">
+        <h2 className="font-sans mb-3 text-sm font-semibold text-gray-500">
           Қазір оқып жатыр ({reading.length})
         </h2>
 
@@ -147,7 +147,7 @@ export default async function ReaderPage({
       {/* Сөре */}
       {finished.length > 0 && (
         <section>
-          <h2 className="mb-3 text-sm font-semibold text-gray-500">
+          <h2 className="font-sans mb-3 text-sm font-semibold text-gray-500">
             Оқып бітірген ({finished.length})
           </h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">

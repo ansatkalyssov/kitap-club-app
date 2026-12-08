@@ -40,11 +40,11 @@ export default function Navbar({ profile }: NavbarProps) {
   return (
     <>
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 hidden w-56 flex-col border-r border-gray-100 bg-white lg:flex">
+      <aside className="fixed inset-y-0 left-0 hidden w-56 flex-col border-r border-cream-line bg-white lg:flex">
         {/* Logo */}
-        <div className="flex h-16 items-center gap-2.5 border-b border-gray-100 px-5">
+        <div className="flex h-16 items-center gap-2.5 border-b border-cream-line px-5">
           <Image src="/icon-192.png" alt="" width={32} height={32} className="h-8 w-8 rounded-lg" />
-          <span className="font-bold text-primary-900 text-sm">Oqyrman</span>
+          <span className="font-serif text-lg text-primary-900">Oqyrman</span>
         </div>
 
         {/* Nav links */}
@@ -87,7 +87,7 @@ export default function Navbar({ profile }: NavbarProps) {
         </nav>
 
         {/* User info */}
-        <div className="border-t border-gray-100 p-3">
+        <div className="border-t border-cream-line p-3">
           <Link href="/profile" className="mb-2 flex items-center gap-3 rounded-xl px-3 py-2 hover:bg-gray-50 transition">
             <div className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-100 text-primary-700 font-semibold text-sm overflow-hidden">
               {profile.avatar_url ? (
@@ -117,10 +117,10 @@ export default function Navbar({ profile }: NavbarProps) {
       </aside>
 
       {/* Mobile top bar */}
-      <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-gray-100 bg-white px-4 lg:hidden">
+      <header className="fixed inset-x-0 top-0 z-30 flex h-14 items-center justify-between border-b border-cream-line bg-white px-4 lg:hidden">
         <div className="flex items-center gap-2">
           <Image src="/icon-192.png" alt="" width={28} height={28} className="h-7 w-7 rounded-lg" />
-          <span className="font-bold text-primary-900 text-sm">Oqyrman</span>
+          <span className="font-serif text-lg text-primary-900">Oqyrman</span>
         </div>
         <div className="flex items-center gap-2">
           <Link href="/profile" className="relative flex h-8 w-8 items-center justify-center rounded-full bg-primary-100 text-primary-700 font-semibold text-sm overflow-hidden">
@@ -141,7 +141,7 @@ export default function Navbar({ profile }: NavbarProps) {
       </header>
 
       {/* Mobile bottom nav */}
-      <nav data-tour="nav" className="fixed inset-x-0 bottom-0 z-30 flex flex-col border-t border-gray-100 bg-white lg:hidden">
+      <nav data-tour="nav" className="fixed inset-x-0 bottom-0 z-30 flex flex-col border-t border-cream-line bg-white lg:hidden">
         <div className="flex items-end">
           {navItems.map(({ href, mobileLabel, icon: Icon, primary }) => {
             const active = pathname.startsWith(href);
@@ -157,9 +157,10 @@ export default function Navbar({ profile }: NavbarProps) {
                   <span
                     className={cn(
                       "-mt-6 flex h-14 w-14 items-center justify-center rounded-full ring-4 ring-white transition",
+                      // Әрдайым қою жасыл, ішінде алтын белгі — эмблемадағыдай
                       active
-                        ? "bg-primary-600 text-white shadow-lg shadow-primary-600/30"
-                        : "bg-primary-50 text-primary-600 shadow-md"
+                        ? "bg-primary-700 text-gold-400 shadow-lg shadow-primary-700/40"
+                        : "bg-primary-700 text-gold-400 shadow-md shadow-primary-700/25"
                     )}
                   >
                     <Icon size={24} />
@@ -167,7 +168,7 @@ export default function Navbar({ profile }: NavbarProps) {
                   <span
                     className={cn(
                       "text-[10px]",
-                      active ? "font-semibold text-primary-600" : "text-primary-500"
+                      active ? "font-bold text-primary-700" : "font-semibold text-primary-700"
                     )}
                   >
                     {mobileLabel}

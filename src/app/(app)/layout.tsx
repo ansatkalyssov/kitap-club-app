@@ -12,7 +12,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   const profile = await getProfile();
   if (!profile) redirect("/login");
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex min-h-screen bg-cream">
       <Navbar profile={profile as Profile} />
       {/* min-w-0 міндетті: flex элементі әдепкіде өз мазмұнының ең кіші
           енінен кішірейе алмайды. Ішінде бөлінбейтін ұзын нәрсе болса,

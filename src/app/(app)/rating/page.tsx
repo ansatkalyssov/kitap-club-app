@@ -154,7 +154,7 @@ export default async function RatingPage({
 
       {unranked.length > 0 && (
         <section className="mt-8">
-          <h2 className="mb-3 text-sm font-semibold text-gray-500">
+          <h2 className="font-sans mb-3 text-sm font-semibold text-gray-500">
             Осы айда белсенділік жоқ ({unranked.length})
           </h2>
           <div className="space-y-1.5">

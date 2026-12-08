@@ -62,7 +62,7 @@ export default async function MeetingsPage() {
 
         {/* Алдағы талқылар */}
         <section className="mb-8">
-          <h2 className="mb-4 text-base font-semibold text-gray-700">Алдағы</h2>
+          <h2 className="font-sans mb-4 text-base font-semibold text-gray-700">Алдағы</h2>
           {upcoming && upcoming.length > 0 ? (
             <div className="space-y-3">
               {(upcoming as any[]).map((plan, i) => {
@@ -122,7 +122,7 @@ export default async function MeetingsPage() {
         {/* Өткен талқылар */}
         {past && past.length > 0 && (
           <section>
-            <h2 className="mb-4 text-base font-semibold text-gray-400">Өткен</h2>
+            <h2 className="font-sans mb-4 text-base font-semibold text-gray-400">Өткен</h2>
             <div className="space-y-2">
               {(past as any[]).map((plan) => {
                 const d = new Date(plan.meeting_date);

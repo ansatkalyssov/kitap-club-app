@@ -264,7 +264,7 @@ function Overview({ stats }: any) {
     <div className="space-y-6">
       {groups.map((g) => (
         <section key={g.title}>
-          <h2 className="mb-3 text-sm font-semibold text-gray-500">{g.title}</h2>
+          <h2 className="font-sans mb-3 text-sm font-semibold text-gray-500">{g.title}</h2>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {g.items.map((it) => (
               <div key={it.label} className="card">

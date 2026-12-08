@@ -80,7 +80,7 @@ export default async function ClubDetailPage({
               ) : club.name.charAt(0)}
             </div>
             <div className="flex-1 min-w-0">
-              <h1 className="text-xl font-bold text-gray-900">{club.name}</h1>
+              <h1 className="text-xl text-gray-900">{club.name}</h1>
               <div className="mt-1 flex flex-wrap gap-3 text-sm text-gray-500">
                 {club.cities && <span className="flex items-center gap-1"><MapPin size={13} /> {(club.cities as any).name}</span>}
                 <span className="flex items-center gap-1"><Users size={13} /> {memberCount} оқырман</span>
@@ -224,7 +224,7 @@ export default async function ClubDetailPage({
               )}
             </div>
             <div className="flex-1 min-w-0">
-              <h1 className="text-xl font-bold text-gray-900">{club.name}</h1>
+              <h1 className="text-xl text-gray-900">{club.name}</h1>
               <div className="mt-1 flex flex-wrap gap-3 text-sm text-gray-500">
                 {club.cities && (
                   <span className="flex items-center gap-1">

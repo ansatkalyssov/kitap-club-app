@@ -44,7 +44,7 @@ export default function ResetPasswordPage() {
               <BookOpen size={28} className="text-white" />
             </div>
           </div>
-          <h1 className="text-2xl font-bold text-primary-900">Жаңа пароль</h1>
+          <h1 className="text-2xl text-primary-900">Жаңа пароль</h1>
           <p className="mt-1 text-sm text-gray-500">Жаңа парольді енгізіңіз</p>
         </div>
 

@@ -8,7 +8,7 @@ export default function NotFound() {
         <BookOpen size={28} className="text-primary-600" />
       </div>
       <p className="text-5xl font-bold text-primary-600">404</p>
-      <h1 className="text-xl font-bold text-gray-900">Бет табылмады</h1>
+      <h1 className="text-xl text-gray-900">Бет табылмады</h1>
       <p className="text-sm text-gray-500">Сіз іздеген бет жоқ немесе жылжытылған.</p>
       <Link href="/dashboard" className="btn-primary mt-2">
         Басты бетке қайту

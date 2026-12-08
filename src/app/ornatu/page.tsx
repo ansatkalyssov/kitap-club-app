@@ -60,7 +60,7 @@ export default function OrnatuPage() {
             height={80}
             className="mx-auto h-20 w-20 rounded-[20px] shadow-md"
           />
-          <h1 className="mt-5 text-3xl font-extrabold leading-tight text-primary-900 sm:text-4xl">
+          <h1 className="mt-5 text-3xl leading-tight text-primary-900 sm:text-4xl">
             Oqyrman-ды телефонның басты экранына қосу
           </h1>
           <p className="mx-auto mt-4 max-w-sm text-lg text-gray-600">
@@ -93,7 +93,7 @@ export default function OrnatuPage() {
                 <path d="M16.6 12.8c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.8-3.5.8s-1.8-.8-3-.8c-1.5 0-2.9.9-3.7 2.3-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.5zM14.3 5.9c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.5 2.8-1.3z" />
               </svg>
             </span>
-            <h2 className="text-2xl font-extrabold text-gray-900">iPhone</h2>
+            <h2 className="text-2xl text-gray-900">iPhone</h2>
           </div>
           <p className="mb-7 text-gray-500">
             Міндетті түрде <b className="text-gray-800">Safari</b> браузерінен жасаңыз. Chrome
@@ -172,7 +172,7 @@ export default function OrnatuPage() {
                 <path d="M6 9.5h12v8.2c0 .6-.5 1.1-1.1 1.1h-1v2.6c0 .9-.7 1.6-1.6 1.6s-1.6-.7-1.6-1.6v-2.6h-1.4v2.6c0 .9-.7 1.6-1.6 1.6s-1.6-.7-1.6-1.6v-2.6h-1c-.6 0-1.1-.5-1.1-1.1V9.5zM3.6 9.4c.9 0 1.6.7 1.6 1.6v4.6c0 .9-.7 1.6-1.6 1.6S2 16.5 2 15.6V11c0-.9.7-1.6 1.6-1.6zm16.8 0c.9 0 1.6.7 1.6 1.6v4.6c0 .9-.7 1.6-1.6 1.6s-1.6-.7-1.6-1.6V11c0-.9.7-1.6 1.6-1.6zM15.6 3.4l1.1-1.9a.3.3 0 10-.5-.3l-1.1 2c-.9-.4-1.9-.6-3-.6s-2.1.2-3 .6l-1.1-2a.3.3 0 10-.5.3l1.1 1.9C6.5 4.5 5.2 6.3 5 8.4h14c-.2-2.1-1.5-3.9-3.4-5zM9.2 6.4a.6.6 0 110-1.2.6.6 0 010 1.2zm5.6 0a.6.6 0 110-1.2.6.6 0 010 1.2z" />
               </svg>
             </span>
-            <h2 className="text-2xl font-extrabold text-gray-900">Android</h2>
+            <h2 className="text-2xl text-gray-900">Android</h2>
           </div>
           <p className="mb-7 text-gray-500">
             Chrome браузерінен жасаған ыңғайлы. Samsung Internet-те де болады — төменде жазылған.
@@ -236,7 +236,7 @@ export default function OrnatuPage() {
       {/* Хабарландыруды қосу */}
       <section className="bg-gray-50 px-5 py-12">
         <div className="mx-auto max-w-2xl">
-          <h2 className="text-2xl font-extrabold text-gray-900">
+          <h2 className="text-2xl text-gray-900">
             Соңғы қадам: еске салуды қосу
           </h2>
           <p className="mb-7 mt-1.5 text-gray-500">
@@ -292,7 +292,7 @@ export default function OrnatuPage() {
 
       {/* Соңы */}
       <section className="bg-primary-600 px-5 py-14 text-center text-white">
-        <h2 className="text-3xl font-extrabold text-white">Дайын</h2>
+        <h2 className="text-3xl text-white">Дайын</h2>
         <p className="mt-3 text-primary-100">
           Енді Oqyrman кәдімгі қолданба сияқты ашылады.
         </p>

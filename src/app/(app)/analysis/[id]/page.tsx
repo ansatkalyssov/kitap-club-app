@@ -55,7 +55,7 @@ export default async function AnalysisDetailPage({
         {/* Thread header */}
         <div className="mb-6 rounded-2xl border border-primary-100 bg-gradient-to-br from-primary-50/60 to-white p-5 shadow-sm">
           <div className="mb-1 flex items-start justify-between gap-3">
-            <h1 className="text-lg font-bold leading-snug text-gray-900">{thread.title}</h1>
+            <h1 className="text-lg leading-snug text-gray-900">{thread.title}</h1>
             {thread.author_id === user.id && (
               <div className="flex items-center gap-2 shrink-0">
                 <Link
@@ -120,7 +120,7 @@ export default async function AnalysisDetailPage({
         {/* Replies section */}
         <div className="mb-5 flex items-center gap-2">
           <MessageSquare size={17} className="text-gray-400" />
-          <h2 className="text-base font-semibold text-gray-700">
+          <h2 className="font-sans text-base font-semibold text-gray-700">
             Пікірлер ({(replies || []).length})
           </h2>
         </div>

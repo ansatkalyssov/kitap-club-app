@@ -87,7 +87,7 @@ export default async function PublicClubPage({
               )}
             </div>
             <div className="flex-1 min-w-0">
-              <h1 className="text-lg font-bold text-gray-900">{club.name}</h1>
+              <h1 className="text-lg text-gray-900">{club.name}</h1>
               <div className="mt-1 flex flex-wrap gap-2 text-xs text-gray-500">
                 {club.cities && (
                   <span className="flex items-center gap-1">

@@ -132,7 +132,7 @@ function Finish() {
             <MailWarning size={24} />
           </div>
         </div>
-        <h1 className="text-lg font-bold text-gray-900">Растау аяқталмады</h1>
+        <h1 className="text-lg text-gray-900">Растау аяқталмады</h1>
         <p className="mt-2 text-sm text-gray-500">
           {reason ?? "Сілтеме жарамсыз болып шықты."}
         </p>

@@ -89,7 +89,7 @@ export default async function PointsPage() {
       </Link>
 
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Ұпайлар</h1>
+        <h1 className="text-2xl text-gray-900">Ұпайлар</h1>
         <p className="mt-1 text-sm text-gray-500">
           Сіздің жинағаныңыз және ұпай жүйесі
         </p>
@@ -110,7 +110,7 @@ export default async function PointsPage() {
       {history.length > 0 && (
         <section className="mb-5">
           <div className="mb-2 flex items-baseline justify-between gap-2">
-            <h2 className="text-base font-bold text-primary-900">Тарих</h2>
+            <h2 className="font-sans text-base font-bold text-primary-900">Тарих</h2>
             <span className="text-xs text-gray-400">соңғы {history.length}</span>
           </div>
           <div className="card divide-y divide-gray-50 py-0">
@@ -133,7 +133,7 @@ export default async function PointsPage() {
 
       {/* Ережелер */}
       <section className="mb-5">
-        <h2 className="mb-2 text-base font-bold text-primary-900">Ұпай қалай жиналады</h2>
+        <h2 className="font-sans mb-2 text-base font-bold text-primary-900">Ұпай қалай жиналады</h2>
         <div className="card divide-y divide-gray-50 py-0">
           {RULES.map((r) => (
             <Row key={r.label} {...r} />
@@ -142,7 +142,7 @@ export default async function PointsPage() {
       </section>
 
       <section className="mb-5">
-        <h2 className="mb-2 text-base font-bold text-primary-900">Кітапты оқып бітіру</h2>
+        <h2 className="font-sans mb-2 text-base font-bold text-primary-900">Кітапты оқып бітіру</h2>
         <p className="mb-2 text-xs text-gray-500">
           Кітаптың көлеміне қарай бағаланады. Кітапты бітіргеніңіз үшін тұрақты
           ұпай беріледі, ал прогресті бірнеше күнге бөліп енгізген жағдайда —
@@ -172,7 +172,7 @@ export default async function PointsPage() {
       </section>
 
       <section className="mb-5">
-        <h2 className="mb-2 text-base font-bold text-primary-900">Қатарынан оқу</h2>
+        <h2 className="font-sans mb-2 text-base font-bold text-primary-900">Қатарынан оқу</h2>
         <div className="card divide-y divide-gray-50 py-0">
           {STREAKS.map((r) => (
             <Row key={r.label} {...r} />
@@ -181,7 +181,7 @@ export default async function PointsPage() {
       </section>
 
       <section>
-        <h2 className="mb-2 text-base font-bold text-primary-900">Деңгейлер</h2>
+        <h2 className="font-sans mb-2 text-base font-bold text-primary-900">Деңгейлер</h2>
         <div className="card divide-y divide-gray-50 py-0">
           {LEVELS.map((l) => (
             <div key={l.name} className="flex items-baseline justify-between gap-3 py-2.5">

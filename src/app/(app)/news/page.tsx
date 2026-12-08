@@ -44,7 +44,7 @@ export default async function NewsPage() {
       </Link>
 
       <div className="mb-5 border-b-2 border-primary-900 pb-2">
-        <h1 className="text-2xl font-extrabold tracking-tight text-primary-900">
+        <h1 className="text-2xl text-primary-900">
           Жаңалықтар легі
         </h1>
         <p className="mt-0.5 text-sm text-gray-500">Соңғы екі аптадағы оқиғалар</p>

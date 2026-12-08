@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Star, Trophy, Target } from "lucide-react";
 import type { StarWeek } from "@/lib/stars";
 import frozenStar from "./frozen-star.png";
+import BrandSpiral from "@/components/ui/BrandSpiral";
 
 /**
  * Басты беттегі тұрақтылық блогы.
@@ -30,8 +31,9 @@ function formatPoints(n: number): string {
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 }
 
-const GOLD = "#d97706";
-const GREY = "#e2dfd8";
+// Қою жасыл карточкадағы түстер: эмблемадағы алтын және бозаң сөнген жұлдыз
+const GOLD = "#e9a93a";
+const GREY = "rgba(255,255,255,0.16)";
 
 interface Props {
   points: number;
@@ -94,44 +96,48 @@ export default function StarStrip({ points, levelName, rank, week }: Props) {
             : "Бүгінгі жұлдызыңызды жағыңыз — оқып, прогресіңізді енгізіңіз";
 
   return (
-    <div className="card mb-6">
-      <div className="flex items-start justify-between gap-3">
+    <div className="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-primary-700 to-primary-900 p-5 text-white shadow-sm">
+      <BrandSpiral
+        className="pointer-events-none absolute -right-10 -top-12 h-56 w-56 rotate-[120deg] text-white/[0.06] blur-[2px]"
+        strokeWidth={10}
+      />
+      <div className="relative flex items-start justify-between gap-3">
         <Link href="/profile/points" className="group">
-          <p className="text-3xl font-bold leading-none text-primary-900 tabular-nums">
+          <p className="font-serif text-3xl leading-none text-gold-400 tabular-nums">
             {formatPoints(points)}
           </p>
-          <p className="mt-1 text-xs text-gray-500 group-hover:text-primary-600">
+          <p className="mt-1.5 text-xs text-white/75 group-hover:text-white">
             ұпай · {levelName}
           </p>
         </Link>
 
         {rank !== null && (
           <Link href="/rating?tab=readers" className="group text-right">
-            <p className="flex items-center justify-end gap-1.5 text-2xl font-bold leading-none text-primary-900 tabular-nums">
-              <Trophy size={16} className="text-primary-600" />
+            <p className="flex items-center justify-end gap-1.5 font-serif text-2xl leading-none text-gold-400 tabular-nums">
+              <Trophy size={16} className="text-gold-400" />
               {rank}
             </p>
-            <p className="mt-1 text-xs text-gray-500 group-hover:text-primary-600">рейтиңде</p>
+            <p className="mt-1.5 text-xs text-white/75 group-hover:text-white">рейтиңде</p>
           </Link>
         )}
       </div>
 
-      <div className="mt-4 border-t border-gray-100 pt-3">
+      <div className="relative mt-4 border-t border-white/15 pt-3">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-1.5">
-          <span className="text-xs text-gray-500">Соңғы 7 күн</span>
+          <span className="text-xs text-white/75">Соңғы 7 күн</span>
           <span className="flex flex-wrap items-center justify-end gap-1.5">
             {hasGoal && freezes > 0 && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-sky-50 px-2.5 py-1 text-[11px] text-sky-800">
+              <span className="inline-flex items-center gap-1 rounded-full bg-sky-100/15 px-2.5 py-1 text-[11px] font-semibold text-sky-100">
                 <FrozenStar size={13} />
                 {freezes} қатыру
               </span>
             )}
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] ${
-                streak > 0 ? "bg-amber-50 text-amber-800" : "bg-gray-100 text-gray-500"
+                streak > 0 ? "bg-gold-400/20 font-semibold text-gold-200" : "bg-white/10 text-white/60"
               }`}
             >
-              <Star size={12} fill={streak > 0 ? GOLD : "#b4b2a9"} stroke="none" />
+              <Star size={12} fill={streak > 0 ? GOLD : "rgba(255,255,255,0.45)"} stroke="none" />
               {streak > 0 ? `${streak} күн қатарынан` : "жұлдыз жоқ"}
             </span>
           </span>
@@ -166,7 +172,7 @@ export default function StarStrip({ points, levelName, rank, week }: Props) {
                   {d.isToday && celebrating && <Sparkles />}
                 </span>
                 <p
-                  className={`mt-1 text-[10px] ${d.isToday ? "text-primary-600" : "text-gray-400"}`}
+                  className={`mt-1 text-[10px] ${d.isToday ? "font-semibold text-gold-400" : "text-white/55"}`}
                 >
                   {d.label}
                 </p>
@@ -176,10 +182,13 @@ export default function StarStrip({ points, levelName, rank, week }: Props) {
         </div>
       </div>
 
-      <div className="mt-4 flex items-center gap-3 rounded-xl bg-amber-50 px-3 py-2.5">
-        <p className="flex-1 text-[13px] leading-snug text-amber-900">{message}</p>
+      <div className="relative mt-4 flex items-center gap-3 rounded-xl bg-white/10 px-3 py-2.5">
+        <p className="flex-1 text-[13px] leading-snug text-white/90">{message}</p>
         {!hasGoal && (
-          <Link href="/reading-plan" className="btn-primary shrink-0 px-3 py-1.5 text-xs">
+          <Link
+            href="/reading-plan"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-gold-400 px-3 py-1.5 text-xs font-bold text-primary-900 transition hover:bg-gold-300 active:scale-95"
+          >
             <Target size={13} /> Мақсат қою
           </Link>
         )}
