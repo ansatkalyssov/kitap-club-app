@@ -14,8 +14,10 @@ import { getClubFeed, getAppFeed, mergeFeeds } from "@/lib/feed";
 import NewsFeed from "@/components/dashboard/NewsFeed";
 import StarStrip from "@/components/dashboard/StarStrip";
 import { BookTracker } from "@/lib/types";
+import { timer } from "@/lib/timing";
 
 export default async function DashboardPage() {
+  const tm = timer("/dashboard");
   const user = await getUser();
   if (!user) redirect("/login");
 
@@ -26,7 +28,7 @@ export default async function DashboardPage() {
   const today = kzDateStr();
 
   // Parallel: trackers + memberships + managedClubs
-  const [{ data: trackers }, { data: memberships }, { data: managedClubs }] = await Promise.all([
+  const [{ data: trackers }, { data: memberships }, { data: managedClubs }] = await tm.t("wave1", Promise.all([
     supabase
       .from("book_trackers")
       .select("*, club_plans(books(cover_url))")
@@ -46,7 +48,7 @@ export default async function DashboardPage() {
           .eq("facilitator_id", user.id)
           .eq("is_active", true)
       : Promise.resolve({ data: null }),
-  ]);
+  ]));
 
   const clubIds = memberships?.map((m) => m.club_id) || [];
 
@@ -74,18 +76,19 @@ export default async function DashboardPage() {
           .limit(1)
       : Promise.resolve({ data: null }),
     // Клубтағы жаңалықтар — тек мүшеге. Клубсыз оқырманда бос массив.
-    getClubFeed(user.id, clubIds),
+    tm.t("clubFeed", getClubFeed(user.id, clubIds)),
     // Oqyrman жаңалықтары — бәріне ортақ, сондықтан кэштен келеді
-    getAppFeed(),
-    getUserStats(user.id, monthBounds().start),
+    tm.t("appFeed", getAppFeed()),
+    tm.t("stats", getUserStats(user.id, monthBounds().start)),
     supabase
       .from("reading_goals")
       .select("reminder_enabled")
       .eq("user_id", user.id)
       .maybeSingle(),
-    getStarWeek(user.id),
-    getReaderRank(user.id),
+    tm.t("stars", getStarWeek(user.id)),
+    tm.t("rank", getReaderRank(user.id)),
   ]);
+  tm.done();
 
   // Клубқа бөлмей, ең соңғы бес жаңалық. Қалғаны /news бетінде.
   const news = mergeFeeds(clubFeed, appFeed, clubIds).slice(0, 5);

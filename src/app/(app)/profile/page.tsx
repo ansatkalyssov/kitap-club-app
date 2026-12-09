@@ -7,8 +7,9 @@ import RestartTourButton from "@/components/tour/RestartTourButton";
 import ProgressBar from "@/components/ui/ProgressBar";
 import { getUserStats } from "@/lib/points";
 import { monthBounds } from "@/lib/utils";
+import { timer } from "@/lib/timing";
 
-export default async function ProfilePage() {
+async function ProfilePage() {
   const user = await getUser();
   if (!user) redirect("/login");
 
@@ -102,4 +103,14 @@ export default async function ProfilePage() {
       </div>
     </div>
   );
+}
+
+// УАҚЫТША: бет қанша уақытта жасалатынын журналға жазады (lib/timing.ts)
+export default async function TimedProfilePage() {
+  const tm = timer("/profile");
+  try {
+    return await ProfilePage();
+  } finally {
+    tm.done();
+  }
 }
