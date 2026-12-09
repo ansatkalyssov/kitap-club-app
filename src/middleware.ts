@@ -63,15 +63,10 @@ export async function middleware(request: NextRequest) {
   // жақындаса жаңартады. Жаңа cookie жоғарыдағы setAll арқылы
   // supabaseResponse ішіне жазылады.
   //
-  // getUser() емес, getClaims(): middleware оқырманға жақын серверде
-  // (Қазақстаннан — Франкфуртте) жұмыс істейді, ал Supabase Сеулде.
-  // getUser() әр бет ауысқан сайын сол жаққа барып-қайтатын, бұл
-  // жарты секундқа жуық кідіріс. getClaims() токенді JWKS кілтімен сол
-  // жерде тексереді (жоба асимметриялық JWT кілттеріне көшкен болса;
-  // әйтпесе бұрынғыдай сұрау жібереді). Беттердің өзі getUser() арқылы
-  // бөлек тексереді, сондықтан бұл тек бағыттау үшін.
-  const { data: claimsData } = await supabase.auth.getClaims();
-  const user = claimsData?.claims ?? null;
+  // getClaims()-ке ауыстырып көргенбіз (d88b2b3), бірақ одан кейін кірген
+  // оқырмандарда беттер мүлдем ашылмай қалды. Себебі анықталғанша
+  // бұрынғы, жұмыс істеген getUser() қайтарылды.
+  const { data: { user } } = await supabase.auth.getUser();
 
   // Safari (iOS) JavaScript арқылы жазылған cookie-дің мерзімін 7 күнмен
   // шектейді (ITP). Supabase-тің браузер клиенті токенді жаңартқанда
