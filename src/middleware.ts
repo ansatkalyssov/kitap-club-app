@@ -62,11 +62,7 @@ export async function middleware(request: NextRequest) {
   // Бұл шақыру екі жұмыс істейді: токенді тексереді және мерзімі
   // жақындаса жаңартады. Жаңа cookie жоғарыдағы setAll арқылы
   // supabaseResponse ішіне жазылады.
-  //
-  // getClaims()-ке ауыстырып көргенбіз (d88b2b3), бірақ одан кейін кірген
-  // оқырмандарда беттер мүлдем ашылмай қалды. Себебі анықталғанша
-  // бұрынғы, жұмыс істеген getUser() қайтарылды.
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await currentUser(supabase);
 
   // Safari (iOS) JavaScript арқылы жазылған cookie-дің мерзімін 7 күнмен
   // шектейді (ITP). Supabase-тің браузер клиенті токенді жаңартқанда
@@ -98,6 +94,40 @@ export async function middleware(request: NextRequest) {
   }
 
   return supabaseResponse;
+}
+
+/** getClaims()-ке берілетін ең көп уақыт */
+const CLAIMS_TIMEOUT_MS = 1500;
+
+/**
+ * Кірген адам бар ма — бағыттау үшін ғана. Беттердің өзі getUser()
+ * арқылы бөлек тексереді.
+ *
+ * Middleware оқырманға жақын серверде (Қазақстаннан — Франкфуртте) жұмыс
+ * істейді, ал Supabase Сеулде. getUser() әр бет ауысқан сайын сол жаққа
+ * барып-қайтады: өлшегенде 0,35–0,8 с. getClaims() токенді жобаның ашық
+ * кілтімен (JWKS, ES256) осы жерде тексереді.
+ *
+ * Сақтандыру: getClaims() бұрын бір рет (d88b2b3) қосылғанда сайт
+ * ашылмай қалған — себебі дәлелденбеді, бәлкім телефонда қалған ескі
+ * нұсқа болған. Сондықтан ол қате берсе не 1,5 секундта жауап бермесе,
+ * бұрынғы, жұмыс істеген getUser()-ге көшеміз: ең жаман жағдайда сайт
+ * баяу болады, бірақ ашылады.
+ */
+async function currentUser(supabase: ReturnType<typeof createServerClient>): Promise<unknown> {
+  try {
+    const { data, error } = await Promise.race([
+      supabase.auth.getClaims(),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("getClaims timeout")), CLAIMS_TIMEOUT_MS)
+      ),
+    ]);
+    if (data?.claims) return data.claims;
+    if (!error) return null; // сессия жоқ — кірмеген адам
+  } catch {}
+
+  const { data } = await supabase.auth.getUser();
+  return data.user;
 }
 
 export const config = {
