@@ -98,7 +98,7 @@ export default function StarStrip({ points, levelName, rank, week }: Props) {
   return (
     <div className="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-primary-700 to-primary-900 p-5 text-white shadow-sm">
       <BrandSpiral
-        className="pointer-events-none absolute -right-10 -top-12 h-56 w-56 rotate-[120deg] text-white/[0.06] blur-[2px]"
+        className="pointer-events-none absolute -right-10 -top-12 h-56 w-56 rotate-[120deg] text-white/[0.06]"
         strokeWidth={10}
       />
       <div className="relative flex items-start justify-between gap-3">

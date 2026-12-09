@@ -217,7 +217,7 @@ function LoginForm() {
     <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-cream px-4">
       {/* Бұрыштағы әрең көрінетін иірім — каруселдегідей безендіру */}
       <BrandSpiral
-        className="pointer-events-none absolute -bottom-24 -right-28 h-[420px] w-[420px] rotate-[60deg] text-primary-700/[0.07] blur-[3px]"
+        className="pointer-events-none absolute -bottom-24 -right-28 h-[420px] w-[420px] rotate-[60deg] text-primary-700/[0.07]"
         strokeWidth={9}
       />
       <div className="relative w-full max-w-sm">

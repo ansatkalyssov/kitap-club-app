@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { ArrowRight } from "lucide-react";
+import { unstable_cache } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import BrandSpiral from "@/components/ui/BrandSpiral";
 
@@ -14,17 +15,27 @@ function formatCount(n: number): string {
  * Сандар жолағына — оқырман, клуб, кітап саны. Кіріп-шықпаған адам да
  * көретін бет болғандықтан, RLS-ті айналып өтетін клиент керек. Сұрау
  * сәтсіз болса, жолақ жай ғана көрсетілмейді.
+ *
+ * Сандар сағатына бір рет қана есептеледі: әр кірген сайын базаға үш
+ * сұрау жіберу бетті баяулатады, ал сандар минут сайын өзгермейді.
  */
+const cachedCounts = unstable_cache(fetchCounts, ["landing-counts"], { revalidate: 3600 });
+
+/** Қате лақтырылады — сонда сәтсіз нәтиже бір сағатқа кэште қалып қоймайды */
+async function fetchCounts() {
+  const db = createAdminClient();
+  const [readers, clubs, books] = await Promise.all([
+    db.from("profiles").select("id", { count: "exact", head: true }),
+    db.from("clubs").select("id", { count: "exact", head: true }),
+    db.from("books").select("id", { count: "exact", head: true }),
+  ]);
+  if (readers.error || clubs.error || books.error) throw new Error("landing counts failed");
+  return { readers: readers.count ?? 0, clubs: clubs.count ?? 0, books: books.count ?? 0 };
+}
+
 async function getCounts() {
   try {
-    const db = createAdminClient();
-    const [readers, clubs, books] = await Promise.all([
-      db.from("profiles").select("id", { count: "exact", head: true }),
-      db.from("clubs").select("id", { count: "exact", head: true }),
-      db.from("books").select("id", { count: "exact", head: true }),
-    ]);
-    if (readers.error || clubs.error || books.error) return null;
-    return { readers: readers.count ?? 0, clubs: clubs.count ?? 0, books: books.count ?? 0 };
+    return await cachedCounts();
   } catch {
     return null;
   }
@@ -64,11 +75,11 @@ export default async function LandingPage({
       {/* Hero — Instagram каруселіндегідей: қою жасыл, бозаң бұлдыр иірімдер */}
       <section className="relative overflow-hidden bg-gradient-to-br from-primary-700 to-primary-900 px-6 pb-14 pt-20 text-center text-white sm:pb-24 sm:pt-32">
         <BrandSpiral
-          className="pointer-events-none absolute -left-40 top-40 h-[420px] w-[420px] rotate-[30deg] text-white/[0.06] blur-[3px] sm:-left-24 sm:h-[560px] sm:w-[560px]"
+          className="pointer-events-none absolute -left-40 top-40 h-[420px] w-[420px] rotate-[30deg] text-white/[0.06] sm:-left-24 sm:h-[560px] sm:w-[560px]"
           strokeWidth={10}
         />
         <BrandSpiral
-          className="pointer-events-none absolute -right-20 -top-28 h-[300px] w-[300px] rotate-[200deg] text-white/[0.06] blur-[3px] sm:h-[420px] sm:w-[420px]"
+          className="pointer-events-none absolute -right-20 -top-28 h-[300px] w-[300px] rotate-[200deg] text-white/[0.06] sm:h-[420px] sm:w-[420px]"
           strokeWidth={10}
         />
         <div className="relative mx-auto max-w-2xl">
