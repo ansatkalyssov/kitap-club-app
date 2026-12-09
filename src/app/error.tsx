@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { AlertTriangle } from "lucide-react";
+import { reloadOnceForChunkError } from "@/lib/chunkReload";
 
 export default function GlobalError({
   error,
@@ -11,9 +12,9 @@ export default function GlobalError({
   reset: () => void;
 }) {
   useEffect(() => {
-    if (error.digest) {
-      // Server-side error digest — log to your error tracker here if needed
-    }
+    // Жаңа нұсқа шыққаннан кейінгі ескі JS бөліктері — бетті бір рет
+    // қайта жүктесе, жаңа нұсқа ашылады (lib/chunkReload.ts)
+    reloadOnceForChunkError(error);
   }, [error]);
 
   return (
@@ -26,6 +27,11 @@ export default function GlobalError({
       <button onClick={reset} className="btn-primary mt-2">
         Қайталау
       </button>
+      {/* Қатенің қысқа мәтіні: скриншоттан себебін табу үшін */}
+      <p className="max-w-sm break-words font-mono text-[11px] text-gray-400">
+        {error.name}: {error.message}
+        {error.digest ? ` · ${error.digest}` : ""}
+      </p>
     </div>
   );
 }

@@ -27,6 +27,19 @@ export default async function DashboardPage() {
   const supabase = await createClient();
   const today = kzDateStr();
 
+  // Клубтарға тәуелсіз сұраулар бірден басталады. Бұрын олар трекерлер мен
+  // клубтардың жүктелуін (wave1) күтетін де, екі кезең бірінің артынан
+  // бірі жүріп, басты бет 2 секундтан асатын.
+  const appFeedP = tm.t("appFeed", getAppFeed());
+  const statsP = tm.t("stats", getUserStats(user.id, monthBounds().start));
+  const goalP = supabase
+    .from("reading_goals")
+    .select("reminder_enabled")
+    .eq("user_id", user.id)
+    .maybeSingle();
+  const starsP = tm.t("stars", getStarWeek(user.id));
+  const rankP = tm.t("rank", getReaderRank(user.id));
+
   // Parallel: trackers + memberships + managedClubs
   const [{ data: trackers }, { data: memberships }, { data: managedClubs }] = await tm.t("wave1", Promise.all([
     supabase
@@ -53,9 +66,8 @@ export default async function DashboardPage() {
   const clubIds = memberships?.map((m) => m.club_id) || [];
 
 
-  // Қалған сұраудың бәрі бір-біріне тәуелсіз, сондықтан бірге кетеді.
-  // Бұрын олар кезекпен жүретін де, әрқайсысы Vercel мен Supabase
-  // арасындағы бір барып-қайтуға созылатын.
+  // Клубтарды күтетін сұраулар осында қосылады; қалғаны жоғарыда
+  // басталып қойған, мұнда тек нәтижесі алынады.
   const [
     { data: upcomingMeetings },
     clubFeed,
@@ -78,15 +90,11 @@ export default async function DashboardPage() {
     // Клубтағы жаңалықтар — тек мүшеге. Клубсыз оқырманда бос массив.
     tm.t("clubFeed", getClubFeed(user.id, clubIds)),
     // Oqyrman жаңалықтары — бәріне ортақ, сондықтан кэштен келеді
-    tm.t("appFeed", getAppFeed()),
-    tm.t("stats", getUserStats(user.id, monthBounds().start)),
-    supabase
-      .from("reading_goals")
-      .select("reminder_enabled")
-      .eq("user_id", user.id)
-      .maybeSingle(),
-    tm.t("stars", getStarWeek(user.id)),
-    tm.t("rank", getReaderRank(user.id)),
+    appFeedP,
+    statsP,
+    goalP,
+    starsP,
+    rankP,
   ]);
   tm.done();
 
