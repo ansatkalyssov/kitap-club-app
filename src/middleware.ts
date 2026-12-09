@@ -1,4 +1,4 @@
-import { createServerClient } from "@supabase/ssr";
+import { createServerClient, combineChunks, stringFromBase64URL } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { isValidAdminCookie } from "@/lib/adminAuth";
 
@@ -23,6 +23,22 @@ export async function middleware(request: NextRequest) {
   // сессияны өзі орнатады — оған араласу ағынды бұзады.
   if (pathname.startsWith("/api") || pathname.startsWith("/auth")) {
     return NextResponse.next({ request });
+  }
+
+  // Сайттың ішінде бет ауысқанда (Next.js-тің RSC сұраулары) Сеулдегі
+  // Supabase-ке getUser() жібермейміз: middleware оқырманға жақын
+  // Франкфуртта жүреді де, бұл сұрау әр бет ауысуына 0,3–0,8 с қосатын.
+  // Тек cookie-дегі токеннің мерзімін қараймыз — қолтаңбасын тексермейміз.
+  // Бұл қауіпсіз: (app)/layout.tsx адамды Supabase арқылы бәрібір
+  // тексереді, кірмеген болса /login-ге жібереді.
+  // Токен жоқ, оқылмады немесе 2 минуттан аз қалса — төмендегі бұрынғы
+  // жол жүреді, сонда getUser() токенді жаңартады. Беттің толық жүктелуі
+  // (RSC емес) де әрдайым бұрынғы жолмен жүреді.
+  if (request.headers.get("rsc") === "1") {
+    const expiresAt = await readSessionExpiry(request);
+    if (expiresAt && expiresAt - Date.now() / 1000 > 120) {
+      return NextResponse.next({ request });
+    }
   }
 
   // Ашық беттер: кірмеген адам да көре алады.
@@ -98,6 +114,34 @@ export async function middleware(request: NextRequest) {
   }
 
   return supabaseResponse;
+}
+
+/**
+ * Supabase сессиясы cookie-ден оқылып, access token-нің мерзімі
+ * (expires_at, секунд) қайтарылады. Оқу Supabase-тің өз көмекшілерімен
+ * жасалады: cookie бірнеше бөлікке (.0, .1…) бөлінуі және "base64-"
+ * деп басталуы мүмкін. Бір нәрсе дұрыс болмаса — null.
+ */
+async function readSessionExpiry(request: NextRequest): Promise<number | null> {
+  try {
+    const names = request.cookies.getAll().map((c) => c.name);
+    const key = names
+      .map((n) => n.match(/^(sb-.+-auth-token)(\.\d+)?$/)?.[1])
+      .find(Boolean);
+    if (!key) return null;
+
+    const raw = await combineChunks(key, (name) => request.cookies.get(name)?.value);
+    if (!raw) return null;
+
+    const json = raw.startsWith("base64-")
+      ? stringFromBase64URL(raw.slice("base64-".length))
+      : raw;
+    const session = JSON.parse(json);
+    const exp = Number(session?.expires_at);
+    return session?.access_token && Number.isFinite(exp) ? exp : null;
+  } catch {
+    return null;
+  }
 }
 
 export const config = {
