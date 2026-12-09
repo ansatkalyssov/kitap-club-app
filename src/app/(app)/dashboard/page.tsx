@@ -14,10 +14,8 @@ import { getClubFeed, getAppFeed, mergeFeeds } from "@/lib/feed";
 import NewsFeed from "@/components/dashboard/NewsFeed";
 import StarStrip from "@/components/dashboard/StarStrip";
 import { BookTracker } from "@/lib/types";
-import { timer } from "@/lib/timing";
 
 export default async function DashboardPage() {
-  const tm = timer("/dashboard");
   const user = await getUser();
   if (!user) redirect("/login");
 
@@ -30,18 +28,18 @@ export default async function DashboardPage() {
   // Клубтарға тәуелсіз сұраулар бірден басталады. Бұрын олар трекерлер мен
   // клубтардың жүктелуін (wave1) күтетін де, екі кезең бірінің артынан
   // бірі жүріп, басты бет 2 секундтан асатын.
-  const appFeedP = tm.t("appFeed", getAppFeed());
-  const statsP = tm.t("stats", getUserStats(user.id, monthBounds().start));
+  const appFeedP = getAppFeed();
+  const statsP = getUserStats(user.id, monthBounds().start);
   const goalP = supabase
     .from("reading_goals")
     .select("reminder_enabled")
     .eq("user_id", user.id)
     .maybeSingle();
-  const starsP = tm.t("stars", getStarWeek(user.id));
-  const rankP = tm.t("rank", getReaderRank(user.id));
+  const starsP = getStarWeek(user.id);
+  const rankP = getReaderRank(user.id);
 
   // Parallel: trackers + memberships + managedClubs
-  const [{ data: trackers }, { data: memberships }, { data: managedClubs }] = await tm.t("wave1", Promise.all([
+  const [{ data: trackers }, { data: memberships }, { data: managedClubs }] = await Promise.all([
     supabase
       .from("book_trackers")
       .select("*, club_plans(books(cover_url))")
@@ -61,7 +59,7 @@ export default async function DashboardPage() {
           .eq("facilitator_id", user.id)
           .eq("is_active", true)
       : Promise.resolve({ data: null }),
-  ]));
+  ]);
 
   const clubIds = memberships?.map((m) => m.club_id) || [];
 
@@ -88,7 +86,7 @@ export default async function DashboardPage() {
           .limit(1)
       : Promise.resolve({ data: null }),
     // Клубтағы жаңалықтар — тек мүшеге. Клубсыз оқырманда бос массив.
-    tm.t("clubFeed", getClubFeed(user.id, clubIds)),
+    getClubFeed(user.id, clubIds),
     // Oqyrman жаңалықтары — бәріне ортақ, сондықтан кэштен келеді
     appFeedP,
     statsP,
@@ -96,7 +94,6 @@ export default async function DashboardPage() {
     starsP,
     rankP,
   ]);
-  tm.done();
 
   // Клубқа бөлмей, ең соңғы бес жаңалық. Қалғаны /news бетінде.
   const news = mergeFeeds(clubFeed, appFeed, clubIds).slice(0, 5);

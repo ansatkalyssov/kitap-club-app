@@ -8,9 +8,8 @@ import ReadingTimer from "@/components/reading-plan/ReadingTimer";
 import PushReminderHint from "@/components/PushReminderHint";
 import { formatDateKz, kzDateStr } from "@/lib/utils";
 import { getActiveDays, streakFrom } from "@/lib/stars";
-import { timer } from "@/lib/timing";
 
-async function ReadingPlanPage() {
+export default async function ReadingPlanPage() {
   const user = await getUser();
   if (!user) redirect("/login");
   const supabase = await createClient();
@@ -102,14 +101,4 @@ async function ReadingPlanPage() {
         )}
       </div>
   );
-}
-
-// УАҚЫТША: бет қанша уақытта жасалатынын журналға жазады (lib/timing.ts)
-export default async function TimedReadingPlanPage() {
-  const tm = timer("/reading-plan");
-  try {
-    return await ReadingPlanPage();
-  } finally {
-    tm.done();
-  }
 }

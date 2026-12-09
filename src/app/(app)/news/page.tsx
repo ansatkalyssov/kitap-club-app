@@ -5,7 +5,6 @@ import { getUser } from "@/lib/queries";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getClubFeed, getAppFeed, mergeFeeds } from "@/lib/feed";
 import { NewsList } from "@/components/dashboard/NewsFeed";
-import { timer } from "@/lib/timing";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +14,7 @@ export const dynamic = "force-dynamic";
  * Басты бетте соңғы бесеуі ғана тұрады, ал мұнда екі лента біріккен
  * толық тізім — басты беттегідей ең жаңасы жоғарыда.
  */
-async function NewsPage() {
+export default async function NewsPage() {
   const user = await getUser();
   if (!user) redirect("/login");
 
@@ -58,14 +57,4 @@ async function NewsPage() {
       )}
     </div>
   );
-}
-
-// УАҚЫТША: бет қанша уақытта жасалатынын журналға жазады (lib/timing.ts)
-export default async function TimedNewsPage() {
-  const tm = timer("/news");
-  try {
-    return await NewsPage();
-  } finally {
-    tm.done();
-  }
 }

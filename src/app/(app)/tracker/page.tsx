@@ -7,9 +7,8 @@ import { Plus, BookMarked, CheckCircle2, Users, User } from "lucide-react";
 import ProgressBar from "@/components/ui/ProgressBar";
 import EmptyState from "@/components/ui/EmptyState";
 import { calcProgress, calcDailyPages, daysUntil, formatDateKz, kzDateStr } from "@/lib/utils";
-import { timer } from "@/lib/timing";
 
-async function TrackerPage() {
+export default async function TrackerPage() {
   const user = await getUser();
   if (!user) redirect("/login");
   const supabase = await createClient();
@@ -196,14 +195,4 @@ async function TrackerPage() {
         )}
       </div>
   );
-}
-
-// УАҚЫТША: бет қанша уақытта жасалатынын журналға жазады (lib/timing.ts)
-export default async function TimedTrackerPage() {
-  const tm = timer("/tracker");
-  try {
-    return await TrackerPage();
-  } finally {
-    tm.done();
-  }
 }

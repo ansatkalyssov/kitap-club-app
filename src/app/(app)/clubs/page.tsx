@@ -7,9 +7,8 @@ import Image from "next/image";
 import { Users, MapPin, Plus, Search } from "lucide-react";
 import EmptyState from "@/components/ui/EmptyState";
 import JoinClubButton from "@/components/clubs/JoinClubButton";
-import { timer } from "@/lib/timing";
 
-async function ClubsPage({
+export default async function ClubsPage({
   searchParams,
 }: {
   searchParams: Promise<{ q?: string; tab?: string }>;
@@ -177,14 +176,4 @@ async function ClubsPage({
         )}
       </div>
   );
-}
-
-// УАҚЫТША: бет қанша уақытта жасалатынын журналға жазады (lib/timing.ts)
-export default async function TimedClubsPage(props: any) {
-  const tm = timer("/clubs");
-  try {
-    return await ClubsPage(props);
-  } finally {
-    tm.done();
-  }
 }

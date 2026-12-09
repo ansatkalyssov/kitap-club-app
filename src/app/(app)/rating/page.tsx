@@ -8,7 +8,6 @@ import EmptyState from "@/components/ui/EmptyState";
 import ReaderList from "@/components/readers/ReaderList";
 import { getClubLeaderboard, getReaders } from "@/lib/points";
 import { monthBounds } from "@/lib/utils";
-import { timer } from "@/lib/timing";
 
 function Header({ tab, label }: { tab: string; label: string }) {
   // Оқырмандар алдымен тұрады әрі әдепкі қойынды сол — бетке кірген адам
@@ -48,7 +47,7 @@ function Header({ tab, label }: { tab: string; label: string }) {
   );
 }
 
-async function RatingPage({
+export default async function RatingPage({
   searchParams,
 }: {
   searchParams: Promise<{ tab?: string }>;
@@ -181,14 +180,4 @@ async function RatingPage({
       </p>
     </div>
   );
-}
-
-// УАҚЫТША: бет қанша уақытта жасалатынын журналға жазады (lib/timing.ts)
-export default async function TimedRatingPage(props: any) {
-  const tm = timer("/rating");
-  try {
-    return await RatingPage(props);
-  } finally {
-    tm.done();
-  }
 }

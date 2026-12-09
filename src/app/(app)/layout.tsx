@@ -5,14 +5,11 @@ import ProductTour from "@/components/tour/ProductTour";
 import Heartbeat from "@/components/Heartbeat";
 import { TOUR_VERSION } from "@/lib/tour";
 import { Profile } from "@/lib/types";
-import { timer } from "@/lib/timing";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
-  const tm = timer("(layout)");
-  const user = await tm.t("user", getUser());
+  const user = await getUser();
   if (!user) redirect("/login");
-  const profile = await tm.t("profile", getProfile());
-  tm.done();
+  const profile = await getProfile();
   if (!profile) redirect("/login");
   return (
     <div className="flex min-h-screen bg-cream">
